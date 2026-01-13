@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --color-vite-purple: #bd34fe;
+  --color-vite-cyan: #41d1ff;
+  --color-vite-yellow: #ffdb1e;
+  --color-dark-bg: #1a1a1a;
+  --color-dark-surface: #242424;
+  --color-dark-border: #2e2e2e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  @apply antialiased;
+  background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 50%, #1a1a1a 100%);
+  min-height: 100vh;
+  color: rgba(255, 255, 255, 0.87);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(189, 52, 254, 0.3);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #bd34fe, #41d1ff);
+  border-radius: 4px;
+}
+
+.glow-text {
+  text-shadow: 0 0 30px rgba(189, 52, 254, 0.5), 0 0 60px rgba(65, 209, 255, 0.3);
+}
+
+.glow-border {
+  box-shadow: 0 0 20px rgba(189, 52, 254, 0.2), 0 0 40px rgba(65, 209, 255, 0.1);
+}
+
+.sticky-note {
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.sticky-note:active {
+  cursor: grabbing;
+}
+
+.bg-grid {
+  background-color: #1a1a1a;
+  background-image: 
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  background-attachment: fixed;
+}
+
+@keyframes gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-gradient {
+  animation: gradient 3s ease infinite;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
